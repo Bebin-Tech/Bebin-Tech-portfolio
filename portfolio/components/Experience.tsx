@@ -1,130 +1,90 @@
 "use client";
 
-import { useRef, useEffect, useState } from "react";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Briefcase, MapPin, Award, ChevronRight } from "lucide-react";
 import { experience } from "@/data/portfolio";
-
-function useInView(threshold = 0.1) {
-  const ref = useRef<HTMLElement>(null);
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) setInView(true);
-    }, { threshold });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [threshold]);
-  return { ref, inView };
-}
+import { Reveal, SpotlightCard } from "@/components/MotionPrimitives";
 
 export default function Experience() {
-  const { ref, inView } = useInView(0.1);
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 80%", "end 45%"],
+  });
+  const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <section
-      id="experience"
-      ref={ref as React.RefObject<HTMLElement>}
-      className="section-padding"
-      style={{ background: "var(--bg-primary)", position: "relative" }}
-    >
-      <div style={{ maxWidth: "900px", margin: "0 auto" }}>
-        <div
-          style={{
-            opacity: inView ? 1 : 0,
-            transform: inView ? "translateY(0)" : "translateY(30px)",
-            transition: "all 0.6s ease",
-            marginBottom: "3.5rem",
-          }}
-        >
+    <section id="experience" className="section-padding">
+      <div style={{ maxWidth: "940px", margin: "0 auto" }}>
+        <Reveal style={{ marginBottom: "3.25rem" }}>
           <p className="section-label">Professional Trajectory</p>
           <h2 className="section-title">Work Experience</h2>
           <p className="section-subtitle">
             Practical experience with Python, data preparation, and supervised learning.
           </p>
-        </div>
+        </Reveal>
 
-        {/* Timeline */}
-        <div style={{ position: "relative" }}>
-          {/* Vertical Track line */}
+        <div ref={timelineRef} style={{ position: "relative" }}>
+          {/* Base timeline rail */}
           <div
+            aria-hidden="true"
             style={{
               position: "absolute",
-              left: "20px",
+              left: "19px",
               top: 0,
               bottom: 0,
               width: "2px",
-              background: "rgba(255, 255, 255, 0.08)",
-              opacity: inView ? 1 : 0,
-              transition: "opacity 0.6s ease 0.3s",
+              background: "var(--border)",
+              borderRadius: "99px",
               overflow: "hidden",
             }}
           >
-            {/* Flowing electric light beam */}
-            <div
+            {/* Scroll-linked animated progress fill */}
+            <motion.div
               style={{
-                position: "absolute",
-                top: 0,
-                left: 0,
-                right: 0,
-                height: "120px",
-                background: "linear-gradient(to bottom, transparent, var(--accent), transparent)",
-                animation: "light-beam 3s ease-in-out infinite",
+                width: "100%",
+                height: "100%",
+                transformOrigin: "top",
+                scaleY: lineScale,
+                background: "linear-gradient(to bottom, var(--accent), var(--accent-secondary))",
               }}
             />
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: "2.5rem" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
             {experience.map((exp, i) => (
-              <div
-                key={exp.id}
-                style={{
-                  paddingLeft: "55px",
-                  position: "relative",
-                  opacity: inView ? 1 : 0,
-                  transform: inView ? "translateX(0)" : "translateX(-30px)",
-                  transition: `all 0.6s ease ${i * 0.15 + 0.2}s`,
-                }}
-              >
-                {/* Timeline Pulsing Node */}
+              <Reveal key={exp.id} delay={i * 0.12} x={-16} y={16} style={{ paddingLeft: "56px", position: "relative" }}>
+                {/* Pulsing timeline node */}
                 <div
+                  aria-hidden="true"
                   style={{
                     position: "absolute",
-                    left: "11px",
-                    top: "1.25rem",
-                    width: "20px",
-                    height: "20px",
+                    left: "9px",
+                    top: "1.6rem",
+                    width: "22px",
+                    height: "22px",
                     borderRadius: "50%",
                     background: "var(--bg-primary)",
-                    border: "3px solid var(--accent)",
-                    boxShadow: "0 0 16px rgba(6,182,212,0.8)",
-                    zIndex: 2,
+                    border: "2.5px solid var(--accent)",
+                    boxShadow: "0 0 18px var(--accent-glow)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
+                    zIndex: 2,
                   }}
                 >
                   <span
                     style={{
-                      width: "6px",
-                      height: "6px",
+                      width: "7px",
+                      height: "7px",
                       borderRadius: "50%",
-                      background: "var(--accent-light)",
-                      boxShadow: "0 0 8px var(--accent-light)",
+                      background: "var(--accent)",
                     }}
                   />
                 </div>
 
-                {/* Glass Experience Card */}
-                <div
-                  className="card glow-card-interactive"
-                  style={{
-                    borderRadius: "1.25rem",
-                    padding: "1.75rem",
-                  }}
-                >
-                  {/* Header */}
+                <SpotlightCard style={{ padding: "clamp(1.5rem, 3vw, 2rem)" }}>
                   <div
                     style={{
                       display: "flex",
@@ -132,58 +92,48 @@ export default function Experience() {
                       alignItems: "flex-start",
                       flexWrap: "wrap",
                       gap: "0.75rem",
-                      marginBottom: "1.2rem",
+                      marginBottom: "1.25rem",
                     }}
                   >
                     <div>
                       <h3
                         style={{
-                          fontSize: "1.2rem",
+                          fontFamily: "var(--font-display)",
+                          fontSize: "1.3rem",
                           fontWeight: 700,
                           color: "var(--text-primary)",
-                          marginBottom: "0.3rem",
+                          marginBottom: "0.35rem",
                         }}
                       >
                         {exp.role}
                       </h3>
-                      <div
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "0.5rem",
-                          flexWrap: "wrap",
-                        }}
-                      >
+                      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
                         <Briefcase size={14} style={{ color: "var(--accent)" }} />
-                        <span
-                          style={{
-                            fontWeight: 600,
-                            color: "var(--accent)",
-                            fontSize: "0.92rem",
-                          }}
-                        >
+                        <span style={{ fontWeight: 600, color: "var(--accent)", fontSize: "0.94rem" }}>
                           {exp.company}
                         </span>
-                        <span style={{ color: "var(--text-muted)", fontSize: "0.85rem" }}>•</span>
+                        <span style={{ color: "var(--text-muted)", fontSize: "0.82rem" }}>•</span>
                         <span
                           style={{
-                            fontSize: "0.78rem",
-                            color: "var(--accent-light)",
-                            background: "rgba(6,182,212,0.08)",
-                            border: "1px solid rgba(6,182,212,0.2)",
-                            borderRadius: "0.35rem",
-                            padding: "0.15rem 0.55rem",
+                            fontSize: "0.72rem",
+                            color: "var(--accent)",
+                            background: "var(--accent-soft)",
+                            border: "1px solid var(--glass-border)",
+                            borderRadius: "999px",
+                            padding: "0.2rem 0.65rem",
                             fontFamily: "var(--font-mono)",
+                            fontWeight: 600,
                           }}
                         >
                           {exp.type}
                         </span>
                       </div>
                     </div>
+
                     <div style={{ textAlign: "right" }}>
                       <div
                         style={{
-                          fontSize: "0.84rem",
+                          fontSize: "0.82rem",
                           fontWeight: 600,
                           color: "var(--text-secondary)",
                           fontFamily: "var(--font-mono)",
@@ -194,12 +144,11 @@ export default function Experience() {
                       </div>
                       <div
                         style={{
-                          display: "flex",
+                          display: "inline-flex",
                           alignItems: "center",
                           gap: "0.3rem",
                           color: "var(--text-muted)",
-                          fontSize: "0.8rem",
-                          justifyContent: "flex-end",
+                          fontSize: "0.78rem",
                         }}
                       >
                         <MapPin size={12} />
@@ -208,8 +157,16 @@ export default function Experience() {
                     </div>
                   </div>
 
-                  {/* Bullets */}
-                  <ul style={{ listStyle: "none", padding: 0, margin: "0 0 1.5rem 0", display: "flex", flexDirection: "column", gap: "0.65rem" }}>
+                  <ul
+                    style={{
+                      listStyle: "none",
+                      padding: 0,
+                      margin: "0 0 1.4rem 0",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "0.65rem",
+                    }}
+                  >
                     {exp.description.map((bullet, bi) => (
                       <li
                         key={bi}
@@ -217,36 +174,33 @@ export default function Experience() {
                           display: "flex",
                           alignItems: "flex-start",
                           gap: "0.6rem",
-                          fontSize: "0.9rem",
+                          fontSize: "0.94rem",
                           color: "var(--text-secondary)",
-                          lineHeight: 1.65,
+                          lineHeight: 1.68,
                         }}
                       >
-                        <ChevronRight
-                          size={15}
-                          style={{ color: "var(--accent)", marginTop: "3px", flexShrink: 0 }}
-                        />
+                        <ChevronRight size={15} style={{ color: "var(--accent)", marginTop: "4px", flexShrink: 0 }} />
                         {bullet}
                       </li>
                     ))}
                   </ul>
 
-                  {/* Achievements */}
                   <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
                     {exp.achievements.map((ach) => (
                       <span
                         key={ach}
                         style={{
-                          display: "flex",
+                          display: "inline-flex",
                           alignItems: "center",
                           gap: "0.35rem",
-                          background: "rgba(34,197,94,0.08)",
-                          border: "1px solid rgba(34,197,94,0.25)",
-                          color: "#4ade80",
-                          borderRadius: "0.4rem",
-                          padding: "0.3rem 0.75rem",
-                          fontSize: "0.76rem",
+                          background: "var(--accent-soft)",
+                          border: "1px solid var(--glass-border)",
+                          color: "var(--accent-secondary)",
+                          borderRadius: "999px",
+                          padding: "0.32rem 0.78rem",
+                          fontSize: "0.74rem",
                           fontWeight: 600,
+                          fontFamily: "var(--font-mono)",
                         }}
                       >
                         <Award size={12} />
@@ -254,8 +208,8 @@ export default function Experience() {
                       </span>
                     ))}
                   </div>
-                </div>
-              </div>
+                </SpotlightCard>
+              </Reveal>
             ))}
           </div>
         </div>

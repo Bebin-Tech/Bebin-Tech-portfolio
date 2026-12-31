@@ -3,16 +3,16 @@
 export const personalInfo = {
   name: "Bebin R",
   firstName: "Bebin",
-  title: "AI & Data Science Student | Full Stack Developer | ML Enthusiast",
-  headline: "I build web applications and explore machine learning with Python.",
-  bio: "I am an Artificial Intelligence & Data Science student and Full Stack Developer based in Coimbatore, Tamil Nadu. With practical experience as a Machine Learning Intern at Techvolt Software, I work on data preprocessing, model training, and web applications.",
-  bio2: "Seeking roles in AI, Data Science, Machine Learning, and Full Stack Development to apply technical expertise, contribute to innovative projects, and grow as a technology professional.",
+  title: "Software Developer | AI & Data Science Student | ML & Mobile",
+  headline: "I build full-stack web apps, mobile apps, and machine learning workflows.",
+  bio: "Second-year Artificial Intelligence and Data Science student at Karpagam Academy of Higher Education and founder of Bebin Tech. Interested in software development, full-stack technologies, artificial intelligence, and mobile application development.",
+  bio2: "Experienced in developing academic and software projects, with a focus on practical problem-solving and continuous technical improvement.",
   philosophy: "I learn by building projects, testing assumptions, and documenting what works.",
   email: "bbebinr@gmail.com",
   phone: "+91 88073 36368",
   github: "https://github.com/Bebin-Tech",
   instagram: "https://www.instagram.com/bebin.tech/",
-  location: "Coimbatore, Tamil Nadu, India",
+  location: "Sulur, Coimbatore – 641402",
   availableForWork: true,
   resumeUrl: "/resume.pdf",
 };
@@ -30,6 +30,10 @@ export const skills = {
     { name: "Python", icon: "SiPython", color: "#3776AB" },
     { name: "Machine Learning", icon: "SiScikitlearn", color: "#F7931E" },
     { name: "REST APIs", icon: "SiPostman", color: "#FF6C37" },
+  ],
+  mobile: [
+    { name: "Flutter", icon: "SiFlutter", color: "#02569B" },
+    { name: "Dart", icon: "SiDart", color: "#0175C2" },
   ],
   database: [
     { name: "MySQL", icon: "SiMysql", color: "#4479A1" },
@@ -90,17 +94,27 @@ export const projects: Project[] = [
  },
 ];
 export const experience = [{
- id: 1, company: "Techvolt Software, Coimbatore", role: "Machine Learning Intern", type: "Internship", duration: "May 2026 – Present", location: "Coimbatore, Tamil Nadu",
- description: ["Prepare structured data in Python, including handling missing values, encoding categories, and normalizing features.", "Train and evaluate supervised learning models as part of internship projects.", "Explore feature engineering and hyperparameter tuning when comparing model performance."],
- achievements: ["Python", "Data preprocessing", "Model evaluation"],
+ id: 1, company: "TechVolt Software Pvt. Ltd.", role: "Machine Learning Intern", type: "Internship", duration: "May 2026 – Present", location: "Coimbatore, Tamil Nadu",
+ description: [
+   "Designed and executed end-to-end machine learning workflows in Python, including data ingestion, feature engineering, model training, and performance evaluation.",
+   "Applied supervised learning algorithms to real-world datasets and improved model performance through hyperparameter tuning and cross-validation.",
+   "Performed data preprocessing, including missing-value imputation, outlier detection, normalization, and categorical encoding.",
+   "Developed project-based machine learning solutions connecting theoretical concepts with practical implementation.",
+ ],
+ achievements: ["Python & ML Workflows", "Cross-Validation & Tuning", "Data Preprocessing"],
 }];
 
 export const education = {
   degree: {
-    title: "B.Sc. Artificial Intelligence & Data Science",
+    title: "B.Sc. – Artificial Intelligence and Data Science",
     institution: "Karpagam Academy of Higher Education",
     location: "Coimbatore, Tamil Nadu, India",
-    duration: "2025 – Present (Expected 2028)",
-    description: "Studying AI and Data Science. Academic projects include KAHE TMS for task approvals and KAHE CMS for classroom availability, room booking, and conflict detection.",
+    duration: "2025 – 2028",
+    description: "Studying AI and Data Science. Academic projects include KAHE TMS (Task Management System) and KAHE CMS (Classroom Management System).",
   },
+  schooling: [
+    { title: "HSC", duration: "2023 – 2025" },
+    { title: "SSLC", duration: "2022 – 2023" },
+  ],
+  languages: ["Tamil", "English (Basic)"],
 };
